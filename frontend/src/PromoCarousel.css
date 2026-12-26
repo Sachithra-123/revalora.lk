@@ -1,0 +1,444 @@
+
+
+.rv-promo-slider {
+  position: relative;
+  border-radius: 18px;
+  padding: 26px 48px 46px;
+  margin-bottom: 28px;
+  overflow: hidden;
+  border: 1.5px solid #bbf7d0;
+  background: linear-gradient(125deg, #f0fdf4 0%, #dcfce7 55%, #d1fae5 100%);
+  box-shadow: 0 12px 32px -10px rgba(22, 101, 52, 0.14);
+  transition: background 0.5s ease, border-color 0.4s ease;
+}
+
+.rv-promo-slider.theme-teal {
+  background: linear-gradient(125deg, #f0fdfa 0%, #ccfbf1 55%, #d1fae5 100%);
+  border-color: #99f6e4;
+}
+
+.rv-promo-slider.theme-amber {
+  background: linear-gradient(125deg, #fffbeb 0%, #fef3c7 55%, #dcfce7 100%);
+  border-color: #fde68a;
+}
+
+.rv-promo-slider.theme-blue {
+  background: linear-gradient(125deg, #eff6ff 0%, #dbeafe 55%, #dcfce7 100%);
+  border-color: #bfdbfe;
+}
+
+.rv-promo-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(22, 101, 52, 0.1);
+  z-index: 5;
+}
+
+.rv-promo-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #15803d);
+  width: 0%;
+  animation-name: rvPromoProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.rv-promo-progress-bar.paused {
+  animation-play-state: paused;
+}
+
+@keyframes rvPromoProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.rv-promo-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rv-promo-orb-1 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.16) 0%, transparent 70%);
+  top: -80px;
+  right: -40px;
+}
+
+.rv-promo-orb-2 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(22, 101, 52, 0.1) 0%, transparent 70%);
+  bottom: -70px;
+  left: 25%;
+}
+
+.rv-promo-slides-viewport {
+  position: relative;
+  z-index: 2;
+  min-height: 175px;
+  display: grid;
+}
+
+.rv-promo-slide-item {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  opacity: 0;
+  transform: translateX(24px) scale(0.99);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rv-promo-slide-item.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+.rv-promo-left {
+  flex: 1 1 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rv-promo-badges-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rv-promo-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.rv-promo-highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #166534;
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.rv-promo-counter-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #15803d;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 101, 52, 0.15);
+}
+
+.rv-promo-heading {
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 800;
+  color: #064e3b;
+  margin: 0 0 8px;
+  line-height: 1.24;
+  letter-spacing: -0.4px;
+}
+
+.rv-promo-description {
+  font-size: 13.5px;
+  color: #334155;
+  margin: 0 0 16px;
+  line-height: 1.55;
+  max-width: 640px;
+}
+
+.rv-promo-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rv-promo-claim-btn {
+  background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(22, 101, 52, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.rv-promo-claim-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(22, 101, 52, 0.34);
+  background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+}
+
+.rv-promo-btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.rv-promo-claim-btn:hover .rv-promo-btn-arrow {
+  transform: translateX(4px);
+}
+
+.rv-promo-coupon-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px dashed #16a34a;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.rv-promo-coupon-box:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.rv-coupon-label {
+  color: #64748b;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.rv-coupon-code {
+  color: #166534;
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.rv-coupon-copy {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.rv-promo-expiry {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.rv-promo-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rv-promo-img-frame {
+  position: relative;
+  width: 280px;
+  height: 155px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.rv-promo-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.rv-promo-slider:hover .rv-promo-banner-img {
+  transform: scale(1.05);
+}
+
+.rv-promo-floating-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.rv-promo-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 101, 52, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: #166534;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.rv-promo-nav-btn:hover {
+  background: #166534;
+  color: #ffffff;
+  border-color: #166534;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.rv-promo-prev {
+  left: 10px;
+}
+
+.rv-promo-next {
+  right: 10px;
+}
+
+.rv-promo-dots-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 5;
+  flex-wrap: wrap;
+}
+
+.rv-promo-dot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(22, 101, 52, 0.18);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rv-promo-dot-pill:hover {
+  background: #ffffff;
+  color: #166534;
+}
+
+.rv-promo-dot-pill.active {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(22, 101, 52, 0.25);
+}
+
+.rv-dot-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rv-dot-title {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-promo-slider.rv-promo-slider-banner-only {
+  padding: 12px 12px 44px;
+}
+
+.rv-promo-slide-banner-only {
+  width: 100%;
+  justify-content: center;
+}
+
+.rv-promo-full-banner-wrap {
+  width: 100%;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f2416;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.rv-promo-full-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .rv-promo-slider {
+    padding: 22px 24px 48px;
+  }
+  .rv-promo-slide-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rv-promo-right {
+    display: none;
+  }
+  .rv-promo-dots-bar {
+    left: 16px;
+    right: 16px;
+  }
+  .rv-dot-title {
+    display: none;
+  }
+}
